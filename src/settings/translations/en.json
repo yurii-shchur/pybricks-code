@@ -2,6 +2,10 @@
     "title": "Settings & Help",
     "appearance": {
         "title": "Appearance",
+        "language": {
+            "label": "Language",
+            "help": "Choose the display language."
+        },
         "darkMode": {
             "label": "Dark Mode",
             "help": "Enable to choose dark mode. Disable to choose light mode."

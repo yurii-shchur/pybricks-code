@@ -2,6 +2,10 @@
     "title": "Ustawienia i pomoc",
     "appearance": {
         "title": "Wygląd",
+        "language": {
+            "label": "Język",
+            "help": "Wybierz język wyświetlania."
+        },
         "darkMode": {
             "label": "Tryb ciemny",
             "help": "Włącz, aby wybrać tryb ciemny. Wyłącz, aby wybrać tryb jasny."

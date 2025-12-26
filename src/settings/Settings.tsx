@@ -7,6 +7,7 @@ import {
     ButtonGroup,
     ControlGroup,
     FormGroup,
+    HTMLSelect,
     Switch,
 } from '@blueprintjs/core';
 import {
@@ -19,9 +20,9 @@ import {
     Refresh,
     Virus,
 } from '@blueprintjs/icons';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useTernaryDarkMode } from 'usehooks-ts';
+import { useLocalStorage, useTernaryDarkMode } from 'usehooks-ts';
 import AboutDialog from '../about/AboutDialog';
 import { appCheckForUpdate, appReload, appShowInstallPrompt } from '../app/actions';
 import {
@@ -36,14 +37,23 @@ import ExternalLinkIcon from '../components/ExternalLinkIcon';
 import HelpButton from '../components/HelpButton';
 import { firmwareInstallPybricks } from '../firmware/actions';
 import { firmwareRestoreOfficialDialogShow } from '../firmware/restoreOfficialDialog/actions';
-import { pseudolocalize } from '../i18n';
+import { i18nManager, pseudolocalize, updateLocale } from '../i18n';
 import { useSelector } from '../reducers';
 import { tourStart } from '../tour/actions';
 import { isMacOS } from '../utils/os';
 import { useI18n } from './i18n';
 
+const LOCALES = [
+    { value: 'en', label: 'English' },
+    { value: 'pl', label: 'Polski' },
+];
+
 const Settings: React.FunctionComponent = () => {
     const [isAboutDialogOpen, setIsAboutDialogOpen] = useState(false);
+    const [currentLocale, setCurrentLocale] = useLocalStorage<'en' | 'pl'>(
+        'setting.locale',
+        i18nManager.details.locale as 'en' | 'pl',
+    );
     const { isDarkMode, setTernaryDarkMode } = useTernaryDarkMode();
 
     const isServiceWorkerRegistered = useSelector(
@@ -60,6 +70,11 @@ const Settings: React.FunctionComponent = () => {
     const dispatch = useDispatch();
 
     const i18n = useI18n();
+
+    // Apply the stored locale when component mounts
+    useEffect(() => {
+        updateLocale(currentLocale);
+    }, [currentLocale]);
 
     return (
         <div className="pb-settings">
@@ -85,6 +100,23 @@ const Settings: React.FunctionComponent = () => {
                     <HelpButton
                         helpForLabel={i18n.translate('appearance.darkMode.label')}
                         content={i18n.translate('appearance.darkMode.help')}
+                    />
+                </ControlGroup>
+            </FormGroup>
+            <FormGroup label={i18n.translate('appearance.language.label')}>
+                <ControlGroup style={{ marginTop: '10px' }}>
+                    <HTMLSelect
+                        value={currentLocale}
+                        onChange={(e) => {
+                            const newLocale = e.target.value as 'en' | 'pl';
+                            updateLocale(newLocale);
+                            setCurrentLocale(newLocale);
+                        }}
+                        options={LOCALES}
+                    />
+                    <HelpButton
+                        helpForLabel={i18n.translate('appearance.language.label')}
+                        content={i18n.translate('appearance.language.help')}
                     />
                 </ControlGroup>
             </FormGroup>
