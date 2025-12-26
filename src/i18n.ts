@@ -16,6 +16,14 @@ export const i18nManager = new I18nManager({
     onError: (err): void => console.error(err),
 });
 
+function setDocumentLang(lang: string) {
+    if (typeof document !== 'undefined') {
+        document.documentElement.lang = lang;
+    }
+}
+
+setDocumentLang(i18nManager.details.locale);
+
 /**
  * Gets the browser's preferred locale, defaulting to 'en' if neither 'en' nor 'pl' is preferred.
  */
@@ -49,6 +57,7 @@ export function pseudolocalize(pseudolocalize: boolean): void {
 /** Updates the locale for the application. */
 export function updateLocale(locale: 'en' | 'pl'): void {
     i18nManager.update({ ...i18nManager.details, locale });
+    setDocumentLang(locale);
 }
 
 // brilliant magic to turn nested json keys into types
