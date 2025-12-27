@@ -50,9 +50,9 @@ const LOCALES = [
 
 const Settings: React.FunctionComponent = () => {
     const [isAboutDialogOpen, setIsAboutDialogOpen] = useState(false);
-    const [currentLocale, setCurrentLocale] = useLocalStorage<'en' | 'pl'>(
+    const [currentLocale, setCurrentLocale] = useLocalStorage<string>(
         'setting.locale',
-        i18nManager.details.locale as 'en' | 'pl',
+        i18nManager.details.locale,
     );
     const { isDarkMode, setTernaryDarkMode } = useTernaryDarkMode();
 
@@ -106,12 +106,9 @@ const Settings: React.FunctionComponent = () => {
             <FormGroup label={i18n.translate('appearance.language.label')}>
                 <ControlGroup style={{ marginTop: '10px' }}>
                     <HTMLSelect
+                        id="pb-settings-language-selector"
                         value={currentLocale}
-                        onChange={(e) => {
-                            const newLocale = e.target.value as 'en' | 'pl';
-                            updateLocale(newLocale);
-                            setCurrentLocale(newLocale);
-                        }}
+                        onChange={(e) => setCurrentLocale(e.target.value)}
                         options={LOCALES}
                     />
                     <HelpButton

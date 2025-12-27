@@ -55,7 +55,7 @@ export function pseudolocalize(pseudolocalize: boolean): void {
 
 // istanbul ignore next
 /** Updates the locale for the application. */
-export function updateLocale(locale: 'en' | 'pl'): void {
+export function updateLocale(locale: string): void {
     i18nManager.update({ ...i18nManager.details, locale });
     setDocumentLang(locale);
 }
