@@ -1,5 +1,6 @@
 # Stage 1: Build the React application
 FROM node:20-bullseye-slim AS builder
+ARG REACT_APP_NAME=Pybricks
 
 # Set working directory
 WORKDIR /app
@@ -9,7 +10,9 @@ COPY package.json yarn.lock .yarnrc.yml ./
 COPY .yarn/ ./.yarn/
 
 # Install system packages required for native modules (canvas, esbuild, etc.)
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN --mount=type=cache,target=/var/lib/apt/lists \
+    --mount=type=cache,target=/var/cache/apt \
+    apt-get update && apt-get install -y --no-install-recommends \
     python3 \
     python3-setuptools \
     python3-distutils \
@@ -23,8 +26,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpixman-1-dev \
     libfreetype6-dev \
     libfontconfig1-dev \
-    libpng-dev \
- && rm -rf /var/lib/apt/lists/*
+    libpng-dev
 
 ENV npm_config_python=python3
 ENV PYTHON=python3
@@ -37,6 +39,7 @@ RUN corepack enable && yarn install --immutable
 COPY . .
 
 # Build the application
+ENV REACT_APP_NAME=${REACT_APP_NAME}
 RUN yarn build
 
 # Stage 2: Production server with nginx

@@ -18,6 +18,7 @@ dist
 coverage
 .nyc_output
 # Keep .yarn directory for patches and releases
+.yarn/cache/
 !.yarn/patches/
 !.yarn/releases/
 !.yarnrc.yml
