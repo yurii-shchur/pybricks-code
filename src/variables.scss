@@ -4,7 +4,7 @@
 @use 'sass:color';
 @use '@blueprintjs/core/lib/scss/variables' as bp;
 
-$status-bar-height: 30px;
+$status-bar-height: 60px;
 
 // point at which we change the UI for narrow screens
 $narrow-screen-limit: 700px;
