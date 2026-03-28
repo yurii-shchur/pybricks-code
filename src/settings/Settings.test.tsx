@@ -8,6 +8,7 @@ import { testRender } from '../../test';
 import { firmwareInstallPybricks } from '../firmware/actions';
 import { firmwareRestoreOfficialDialogShow } from '../firmware/restoreOfficialDialog/actions';
 import Settings from './Settings';
+import { i18nManager } from '../i18n';
 
 beforeEach(() => {
     // this avoids react testing lib errors about not using act() by running
@@ -87,5 +88,21 @@ describe('about dialog', () => {
         await act(() => user.click(getByLabelText(dialog, 'Close')));
 
         await waitFor(() => expect(dialog).not.toBeVisible());
+    });
+});
+
+describe('language settings', () => {
+    fit('should change language settings', async () => {
+        const [user, settings] = testRender(<Settings />);
+
+        const languageSelector = settings.container.querySelector(
+            '#pb-settings-language-selector',
+        );
+        expect(languageSelector).not.toBeNull();
+
+        await act(() => user.selectOptions(languageSelector!, 'pl'));
+
+        expect(localStorage.getItem('setting.locale')).toBe('"pl"');
+        expect(i18nManager.details.locale).toBe('pl');
     });
 });

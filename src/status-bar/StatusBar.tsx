@@ -163,6 +163,19 @@ const StatusBar: React.FunctionComponent = () => {
                     </>
                 )}
             </div>
+            <div className="pb-sponsorship-area">
+                <img
+                    src="./wielkopolska-logo.jpg"
+                    alt="Logotyp Wojewodztwa Wielkopolskiego i herb Marszałka Województwa Wielkopolskiego Marka Woźniaka"
+                />
+                <div>
+                    <p>
+                        „Rozwój kompetencji społecznych i cyfrowych dla niewidomych i
+                        słabowidzących” - Projekt współfinansowany ze środków PFRON
+                        będących w dyspozycji Samorządu Województwa Wielkopolskiego
+                    </p>
+                </div>
+            </div>
         </div>
     );
 };

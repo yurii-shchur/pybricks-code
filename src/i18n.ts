@@ -12,14 +12,52 @@ import type {
 
 /** The global i18n manager. */
 export const i18nManager = new I18nManager({
-    locale: 'en',
+    locale: getBrowserPreferredLocale(),
     onError: (err): void => console.error(err),
 });
+
+function setDocumentLang(lang: string) {
+    if (typeof document !== 'undefined') {
+        document.documentElement.lang = lang;
+    }
+}
+
+setDocumentLang(i18nManager.details.locale);
+
+/**
+ * Gets the browser's preferred locale, defaulting to 'en' if neither 'en' nor 'pl' is preferred.
+ */
+function getBrowserPreferredLocale(): 'en' | 'pl' {
+    if (typeof navigator === 'undefined') {
+        return 'en';
+    }
+
+    const browserLocales = navigator.languages || [navigator.language];
+
+    for (const locale of browserLocales) {
+        const normalizedLocale = locale.toLowerCase();
+        if (normalizedLocale.startsWith('pl')) {
+            return 'pl';
+        }
+        if (normalizedLocale.startsWith('en')) {
+            return 'en';
+        }
+    }
+
+    return 'en';
+}
 
 // istanbul ignore next
 /** Enables or disables pseudolocalization for development. */
 export function pseudolocalize(pseudolocalize: boolean): void {
     i18nManager.update({ ...i18nManager.details, pseudolocalize });
+}
+
+// istanbul ignore next
+/** Updates the locale for the application. */
+export function updateLocale(locale: string): void {
+    i18nManager.update({ ...i18nManager.details, locale });
+    setDocumentLang(locale);
 }
 
 // brilliant magic to turn nested json keys into types
